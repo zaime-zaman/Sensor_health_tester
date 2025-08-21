@@ -1,150 +1,124 @@
-# Kinect v2 Device Detector for macOS
+# Kinect v2 Device Scanner
 
-This project provides Python scripts to detect and analyze Kinect v2 devices connected to a macOS system using the `system_profiler SPUSBDataType` command.
+A user-friendly desktop application for detecting Microsoft Kinect v2 devices without using the command line.
+
+![Python](https://img.shields.io/badge/python-v3.6+-blue.svg)
+![Platform](https://img.shields.io/badge/platform-macOS-lightgrey.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+
+## 🚀 Features
+
+- ✅ Simple GUI interface - no command line needed
+- 🔍 Automatic Kinect v2 device detection
+- 📊 Displays device information (Manufacturer, Serial Number, Speed)
+- 💾 Export scan results to JSON
+- 🖱️ Click-based interface for non-technical users
 
 ## 📋 Requirements
 
-- **macOS** (the scripts use the `system_profiler` command which is macOS-specific)
-- **Python 3.6+**
-- **USB 3.0 port** for optimal Kinect v2 performance
-- **Kinect v2 device** connected via USB
+- **Operating System**: macOS (device detection only works on macOS)
+- **Python**: 3.6 or higher (for development)
+- **End Users**: No requirements - standalone app provided
 
-## 📁 Files Overview
+## 🎯 Quick Start for End Users
 
-### 1. `simple_kinect_scanner.py` (Recommended)
-The main script that scans for Kinect v2 devices and displays their information.
+### macOS Users
+1. Download `Kinect Scanner.app` from [Releases](https://github.com/YOUR_USERNAME/kinect-scanner/releases)
+2. Double-click to run
+3. If blocked by Gatekeeper: Right-click → Open → Open
 
-**Features:**
-- Detects Kinect v2 devices by checking for Microsoft manufacturer
-- Extracts serial numbers, speed, and other device details
-- Formats speed information (converts to Gbps when applicable)
-- User-friendly output with emojis and clear formatting
+### Windows Users
+1. Download `KinectScanner.exe` from [Releases](https://github.com/YOUR_USERNAME/kinect-scanner/releases)
+2. Double-click to run
+3. Note: Device detection only works on macOS
 
-### 2. `kinect_detector.py` (Advanced)
-A more comprehensive version with additional features like JSON report generation.
+## 💻 For Developers
 
-### 3. `test_kinect_detector.py`
-Test suite that simulates device detection without requiring actual hardware or macOS.
-
-## 🚀 Usage
-
-### Quick Start (on macOS)
+### Setup Development Environment
 
 ```bash
-# Run the simple scanner
-python3 simple_kinect_scanner.py
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/kinect-scanner.git
+cd kinect-scanner
+
+# Install development dependencies
+python3 -m pip install -r requirements.txt
 ```
 
-### Sample Output
+### Building the Application
 
-```
-🔍 Scanning for Kinect v2 devices...
-==================================================
-✅ Found 2 Kinect v2 device(s):
-
-📱 Device #1
-   Name: Microsoft Xbox NUI Sensor
-   Manufacturer: Microsoft
-   Serial Number: A00362A08982047A
-   Speed: 5.0 Gbps
-   Product ID: 0x02c4
-   Vendor ID: 0x045e
-
-📱 Device #2
-   Name: Microsoft Xbox NUI Audio
-   Manufacturer: Microsoft
-   Serial Number: A00362A08982047A
-   Speed: 0.5 Gbps
-   Product ID: 0x02d8
-   Vendor ID: 0x045e
-
-✨ Scan completed!
-```
-
-### Running Tests
-
+#### macOS
 ```bash
-# Test the detection logic (works on any platform)
-python3 test_kinect_detector.py
+python3 setup_macos_app.py
+```
+
+#### Windows
+```cmd
+build_windows.bat
+```
+
+### Running from Source
+```bash
+python3 kinect_scanner_gui.py
+```
+
+## 📁 Project Structure
+
+```
+kinect-scanner/
+├── kinect_scanner_gui.py    # Main GUI application
+├── kinect_detector.py       # Device detection class
+├── simple_kinect_scanner.py # CLI version
+├── setup_macos_app.py       # macOS app builder
+├── build_windows.bat        # Windows executable builder
+├── requirements.txt         # Python dependencies
+└── README.md               # This file
 ```
 
 ## 🔧 How It Works
 
-1. **System Profiler**: The script executes `system_profiler SPUSBDataType` to get USB device information
-2. **Filtering**: It filters devices by manufacturer (Microsoft) and device name patterns
-3. **Parsing**: Extracts relevant information like serial number, speed, product ID, etc.
-4. **Formatting**: Converts speed values to a standardized format (Gbps)
+1. Uses macOS `system_profiler` command to scan USB devices
+2. Filters for Microsoft devices with Kinect-related keywords
+3. Extracts device information (manufacturer, serial number, speed)
+4. Displays results in a user-friendly GUI
 
-## 🎯 Kinect v2 Detection Criteria
+## 📸 Screenshots
 
-The script identifies Kinect v2 devices by checking:
-- **Manufacturer**: Must be "Microsoft"
-- **Device Name**: Contains keywords like "kinect", "xbox", "sensor", or "nui"
-- **Known Product IDs**: Matches common Kinect v2 USB identifiers
-
-## 📊 Information Extracted
-
-For each detected Kinect device, the script provides:
-- **Device Name**: The USB device identifier
-- **Manufacturer**: Should be "Microsoft" for Kinect devices
-- **Serial Number**: Unique device identifier
-- **Speed**: USB connection speed (formatted as Gbps)
-- **Product ID**: USB product identifier
-- **Vendor ID**: USB vendor identifier
-
-## 🐛 Troubleshooting
-
-### No Devices Found?
-
-1. **Check Connection**: Ensure Kinect v2 is connected via USB 3.0
-2. **System Information**: Open "System Information" → "USB" and look for Microsoft devices
-3. **Reconnect**: Try disconnecting and reconnecting the device
-4. **Permissions**: Ensure the terminal has necessary permissions
-
-### Error Messages
-
-- **"system_profiler command not found"**: You're not running on macOS
-- **"Error running system_profiler"**: Permission or system issue
-
-### Testing Without Hardware
-
-Use the test script to verify the detection logic:
-
-```bash
-python3 test_kinect_detector.py
+### Main Interface
+```
+┌─────────────────────────────────────┐
+│     Kinect v2 Device Scanner        │
+│                                     │
+│  [Scan for Devices] [Export Report] │
+│                                     │
+│  ┌─────────────────────────────┐   │
+│  │   Scan Results               │   │
+│  └─────────────────────────────┘   │
+└─────────────────────────────────────┘
 ```
 
-## 🔍 Manual USB Check
+## 🤝 Contributing
 
-You can manually run the system command to see all USB devices:
-
-```bash
-system_profiler SPUSBDataType
-```
-
-Look for entries with:
-- Manufacturer: Microsoft
-- Names containing "Xbox", "NUI", "Kinect", or "Sensor"
-
-## 📝 Example Use Cases
-
-- **Development**: Check if Kinect SDK can access the devices
-- **Diagnostics**: Verify device connectivity and performance
-- **Multiple Devices**: Identify and differentiate between multiple Kinect sensors
-- **Serial Tracking**: Keep track of device serial numbers for asset management
-
-## 🔮 Future Enhancements
-
-- Support for other Kinect versions (v1, Azure Kinect)
-- Cross-platform support (Windows, Linux)
-- Real-time device monitoring
-- Integration with Kinect SDK status
-- Device health monitoring
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ## 📄 License
 
-This project is open source. Feel free to modify and distribute as needed.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Microsoft Kinect v2 SDK documentation
+- Python tkinter documentation
+- PyInstaller for executable creation
+
+## 📞 Support
+
+- Create an [Issue](https://github.com/YOUR_USERNAME/kinect-scanner/issues) for bugs
+- Check [Discussions](https://github.com/YOUR_USERNAME/kinect-scanner/discussions) for questions
 
 ---
-
-**Note**: This script is specifically designed for macOS and Kinect v2 devices. For other platforms or Kinect versions, modifications would be needed.
+Made with ❤️ for the Kinect community

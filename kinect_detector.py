@@ -88,13 +88,13 @@ class KinectDetector:
                 key = key.strip().lower()
                 value = value.strip()
                 
-                # Only extract manufacturer, serial number, and speed for Microsoft devices
+                # Only extract manufacturer, serial number, and speed
                 property_mapping = {
                     'manufacturer': 'manufacturer',
                     'serial number': 'serial_number',
                     'speed': 'speed'
                 }
-                # Store manufacturer, serial number, and speed
+                
                 if key in property_mapping:
                     current_device[property_mapping[key]] = value
         
@@ -122,11 +122,8 @@ class KinectDetector:
         is_microsoft = 'microsoft' in manufacturer
         is_kinect = any(keyword in device_name for keyword in ['kinect', 'xbox', 'sensor'])
         
-        # Additional check for known Kinect v2 product IDs
-        product_id = device.get('product_id', '').lower()
-        known_kinect_ids = ['0x02c4', '0x02d8', '0x02d9', '0x02da', '0x02db']  # Common Kinect v2 product IDs
-        
-        return (is_microsoft and is_kinect) or any(pid in product_id for pid in known_kinect_ids)
+        # Since we're not extracting product_id anymore, just check manufacturer and name
+        return is_microsoft and is_kinect
     
     def detect_kinect_devices(self) -> List[Dict[str, str]]:
         """

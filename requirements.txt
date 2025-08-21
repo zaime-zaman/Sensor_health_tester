@@ -1,14 +1,20 @@
-# Requirements for Kinect v2 Device Detector
-# This project uses only Python standard library modules
-# No external dependencies are required
+# Requirements for Kinect v2 Device Scanner with GUI
+
+# GUI requirements (tkinter is included with Python)
+# No additional GUI libraries needed as we use tkinter
+
+# For building standalone executables
+pyinstaller==6.3.0  # For creating Windows/macOS executables
+
+# Optional: For creating better looking GUIs
+# ttkthemes==3.2.2  # Modern themes for tkinter
+# pillow==10.1.0    # For handling images/icons
 
 # The following modules are used but are part of Python standard library:
 # - subprocess: for running system commands
 # - re: for regular expressions
 # - json: for JSON parsing
-# - sys: for system operations
-# - os: for operating system interface
-
-# If you want to add additional features, you might consider:
-# pyusb==1.2.1  # For direct USB device access (alternative approach)
-# psutil==5.9.5  # For system and process utilities
+# - tkinter: for GUI
+# - threading: for background tasks
+# - datetime: for timestamps
+# - platform: for OS detection
